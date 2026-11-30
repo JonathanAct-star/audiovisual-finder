@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audiovisual Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e1a;--surf:#171929;--surf2:#1f2236;--line:#2c3050;--tx:#eceaf8;--mute:#9a9bb8;--ac:#8b7cff;--ac2:#ffb07a;--ok:#5be3b0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 85% -10%,#2a2160 0%,transparent 60%),var(--bg);color:var(--tx);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+h1{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--mute);font-size:.92rem}
+.badge{font-size:.75rem;color:var(--ok);border:1px solid #2b5c4d;background:#10261f;padding:4px 10px;border-radius:99px;white-space:nowrap}
+h2{font-size:1.05rem;font-weight:600;margin:0 0 12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;color:var(--mute);font-size:.88rem;margin:0 0 6px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:13px 14px;font:inherit;margin-bottom:14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.go{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;letter-spacing:.02em;color:#120f2b;background:linear-gradient(95deg,var(--ac),var(--ac2));cursor:pointer}
+.go:active{transform:scale(.99)}
+#res{margin-top:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tab{flex:1 0 auto;border:1px solid var(--line);background:var(--surf);color:var(--tx);border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#120f2b}
+.hint{color:var(--mute);font-size:.88rem;margin:0 0 12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item b{display:block;font-size:1.02rem}
+.item span.d{display:block;color:var(--mute);font-size:.85rem;margin:2px 0 6px}
+.item a{color:var(--ac2);font-size:.88rem;text-decoration:none;word-break:break-all}
+.item a:hover{text-decoration:underline}
+.tag{font-size:.74rem;background:var(--surf2);border:1px solid var(--line);color:var(--mute);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.note{margin-top:16px;color:var(--mute);font-size:.82rem;line-height:1.5}
+.empty{color:var(--mute);text-align:center;padding:26px 8px}
+.grp{font-weight:600;margin:18px 0 2px;color:var(--ac2);font-size:.95rem}
+.sec{background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.btn2{border:1px solid var(--ac);background:transparent;color:var(--tx);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn2:hover{background:#25224a}
+.sec p{margin:8px 0;font-size:.92rem;line-height:1.5}
+.rm{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;font-size:.82rem}
+select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:13px 10px;font:inherit;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag.top{background:var(--ac);border-color:var(--ac);color:#120f2b;font-weight:600}
+@media (max-width:420px){h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Audiovisual Finder</h1><p>Explora producciones audiovisuales en Internet</p></div>
+<span class="badge">Motor de búsqueda</span>
+</header>
+
+<h2>Sección 1. Identificación de la producción</h2>
+<div class="card">
+<label for="n">Nombre de la producción</label>
+<input id="n" placeholder="Ej. El nombre de la película o serie" autocomplete="off">
+<label for="p">Nacionalidad de la producción</label>
+<input id="p" placeholder="Ej. Colombia, México, España…" autocomplete="off">
+<div class="row2"><div><label for="ty">Tipo de producción</label><select id="ty"><option value="">Cualquiera</option><option value="serie">Serie</option><option value="telenovela">Telenovela</option><option value="película">Película</option><option value="cortometraje">Cortometraje</option><option value="documental">Documental</option></select></div>
+<div><label for="rl">Persona vinculada</label><select id="rl"><option value="actor">Actor / actriz</option><option value="director">Director/a</option><option value="productor">Productor/a</option><option value="guionista">Guionista</option></select></div></div>
+<input id="pn" placeholder="Nombre de la persona (opcional)" autocomplete="off">
+<button class="go" id="b">BUSCAR PRODUCCIÓN</button>
+</div>
+
+<div id="res" hidden>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="card" id="panel"></div>
+</div>
+</div>
+
+<script>
+var G=[
+{k:"Elenco y fuentes",t:"Resultados del elenco",h:"Fichas con reparto, equipo técnico y datos de la producción.",
+ l:[["Google","Páginas que mencionan la obra, el reparto y el equipo","https://www.google.com/search?q={g}+reparto","Fuente web"],
+    ["IMDb","Reparto y equipo completo","https://www.imdb.com/find/?q={q}","Fuente web"],
+    ["FilmAffinity","Ficha, críticas y reparto","https://www.filmaffinity.com/es/search.php?stext={q}","Fuente web"],
+    ["Wikipedia","Sinopsis, reparto y premios","https://es.wikipedia.org/w/index.php?search={q}","Fuente web"],
+    ["TMDB","Base de datos abierta de cine y series","https://www.themoviedb.org/search?query={q}","Fuente web"]]},
+{k:"Videos y enlaces",t:"Videos relacionados",h:"Tráilers, escenas, entrevistas y material oficial.",
+ l:[["YouTube","Tráilers, escenas y entrevistas","https://www.youtube.com/results?search_query={q}","Video"],
+    ["Google Videos","Videos indexados en la web","https://www.google.com/search?tbm=vid&q={g}","Video"],
+    ["Vimeo","Material de realizadores","https://vimeo.com/search?q={q}","Video"],
+    ["Dailymotion","Videos y fragmentos","https://www.dailymotion.com/search/{q}","Video"],
+    ["Internet Archive","Obras de dominio público y archivo","https://archive.org/search?query={q}&mediatype=movies","Archivo"]]},
+{k:"Redes sociales",t:"Publicaciones y similitudes",h:"Publicaciones públicas, clips y conversación sobre la obra.",
+ l:[["Instagram","Publicaciones y cuentas oficiales","https://www.google.com/search?q=site%3Ainstagram.com+{g}","Red social"],
+    ["Facebook","Páginas y publicaciones de canales","https://www.google.com/search?q=site%3Afacebook.com+{g}","Red social"],
+    ["TikTok","Clips y comentarios","https://www.google.com/search?q=site%3Atiktok.com+{g}","Red social"],
+    ["X","Conversación reciente","https://www.google.com/search?q=site%3Ax.com+{g}","Red social"],
+    ["Reddit","Hilos y recomendaciones","https://www.google.com/search?q=site%3Areddit.com+{g}","Red social"]]},
+{k:"Dónde ver",t:"Plataformas de streaming",h:"Disponibilidad legal para ver o alquilar.",
+ l:[["JustWatch","Comparador de plataformas por país","https://www.justwatch.com/co/buscar?q={q}","Streaming"],
+    ["mi.tv","Programación de TV en Colombia","https://www.google.com/search?q=site%3Ami.tv+{g}","Programación"],
+    ["Netflix","Catálogo","https://www.netflix.com/search?q={q}","Streaming"],
+    ["Prime Video","Ver o alquilar","https://www.primevideo.com/search/?phrase={q}","Streaming"],
+    ["Max","Catálogo","https://play.max.com/search?q={q}","Streaming"],
+    ["Disney+","Catálogo","https://www.disneyplus.com/search?q={q}","Streaming"],
+    ["MUBI","Cine de autor","https://mubi.com/es/search/films?query={q}","Streaming"]]}
+];
+G.push({k:"Seguimiento",t:"Mis títulos en seguimiento",h:"Títulos guardados para revisar si llegan a una plataforma.",l:[]});
+var CH=[["Caracol Televisión","caracoltv.com","Capítulos, avances y clips"],["Caracol Play","caracolplay.com","Plataforma de Caracol"],["RCN Televisión","canalrcn.com","Novelas, series y programas"],["RTVC Play","rtvcplay.gov.co","Televisión pública gratuita"],["Señal Colombia","senalcolombia.tv","Documentales y cultura"],["Canal Trece","canaltrece.com.co","Producciones regionales"],["Canal 1","canal1.com.co","Series y programación"],["Canal Capital","canalcapital.gov.co","Televisión pública de Bogotá"],["Teleantioquia","teleantioquia.co","Canal regional"],["Telecaribe","telecaribe.co","Canal regional"],["Telepacífico","telepacifico.tv","Canal regional"]];
+var cur=0,Q="",T="",N="",C="",TY="",RL="",PN="",GQ="";
+function order(){var t=TY;return [["Google","IMDb","FilmAffinity","Wikipedia","TMDB"],
+ t==="cortometraje"?["Vimeo","YouTube","Google Videos","Dailymotion","Internet Archive"]:t==="documental"?["YouTube","Internet Archive","Vimeo","Google Videos","Dailymotion"]:["YouTube","Google Videos","Vimeo","Dailymotion","Internet Archive"],
+ ["Instagram","Facebook","TikTok","X","Reddit"],["JustWatch","mi.tv","Netflix","Prime Video","Max","Disney+","MUBI"]]}
+function wl(){try{return JSON.parse(localStorage.getItem("af_watch")||"[]")}catch(e){return[]}}
+function ws(a){try{localStorage.setItem("af_watch",JSON.stringify(a))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function row(p,x,u,show,top){var d=el("div","item"),L=el("div");L.appendChild(el("b",0,x[0]));L.appendChild(el("span","d",x[1]));
+ var a=el("a",0,(show||u.replace(/^https:\/\//,"").slice(0,60))+" ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";L.appendChild(a);
+ d.appendChild(L);d.appendChild(el("span",top?"tag top":"tag",top?"Sugerido":x[3]));p.appendChild(d)}
+function jw(n){return "https://www.justwatch.com/co/buscar?q="+encodeURIComponent(n)}
+async function ask(box,btn){
+ var sm=null;try{sm=await claude.use("sample")}catch(e){}
+ if(!sm){box.textContent="Esta función no está disponible en tu vista.";return}
+ btn.disabled=true;box.textContent="Consultando…";
+ try{
+  var r=await sm.json("Eres experto en cine y televisión. Producción: \""+N+"\""+(C?", país: "+C:"")+". Responde SOLO un JSON: {\"encontrada\":true|false,\"tipo\":\"\",\"anio\":\"\",\"sinopsis\":\"máx 40 palabras\",\"reparto\":[{\"actor\":\"\",\"personaje\":\"\"}],\"canal_o_plataforma\":\"\"}. Máximo 8 en el reparto. Si no estás seguro de un dato déjalo vacío. No inventes nada.");
+  box.textContent="";
+  if(!r||!r.encontrada){box.textContent="No tengo datos confiables de esta producción. Usa las fuentes de abajo.";return}
+  box.appendChild(el("b",0,N+(r.anio?" ("+r.anio+")":"")+(r.tipo?" · "+r.tipo:"")));
+  if(r.sinopsis)box.appendChild(el("p",0,r.sinopsis));
+  if(r.canal_o_plataforma)box.appendChild(el("p",0,"Emisión: "+r.canal_o_plataforma));
+  (r.reparto||[]).slice(0,8).forEach(function(m){if(m&&m.actor)box.appendChild(el("p",0,m.actor+(m.personaje?" como "+m.personaje:"")))});
+  box.appendChild(el("p","hint","Datos generados por Claude a partir de su conocimiento, que puede no incluir estrenos recientes. Confírmalos en las fuentes."));
+ }catch(e){box.textContent="No se pudo consultar ahora. Intenta de nuevo."}
+ btn.disabled=false}
+function build(){
+ var tb=document.getElementById("tabs");tb.innerHTML="";
+ G.forEach(function(g,i){var b=el("button","tab",g.k);b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur);b.onclick=function(){cur=i;build()};tb.appendChild(b)});
+ var g=G[cur],p=document.getElementById("panel");p.innerHTML="";
+ p.appendChild(el("h2",0,g.t));p.appendChild(el("p","hint",g.h));
+ if(cur===0){var sc=el("div","sec"),bt=el("button","btn2","Obtener datos con Claude"),bx=el("div");
+  sc.appendChild(el("b",0,"Ficha rápida"));sc.appendChild(bt);sc.appendChild(bx);bt.onclick=function(){ask(bx,bt)};p.appendChild(sc)}
+ if(cur===4){var w=wl();if(!w.length)p.appendChild(el("div","empty","Aún no guardas títulos. Usa «Avisarme» en la pestaña Dónde ver."));
+  w.forEach(function(x,k){var d=el("div","item"),L=el("div");L.appendChild(el("b",0,x.n));L.appendChild(el("span","d",x.c||"Sin nacionalidad"));
+   var a=el("a",0,"Revisar en JustWatch ↗");a.href=jw(x.n);a.target="_blank";a.rel="noopener noreferrer";L.appendChild(a);
+   var r=el("button","rm","Quitar");r.onclick=function(){var a2=wl();a2.splice(k,1);ws(a2);build()};d.appendChild(L);d.appendChild(r);p.appendChild(d)});
+  p.appendChild(el("p","note","La lista se guarda solo en este navegador y no envía avisos por sí sola. Para recibir alertas, sigue el título en JustWatch con una cuenta gratuita."));return}
+ var col=/colombi/i.test(C);
+ function chans(){p.appendChild(el("div","grp",col?"Recomendado para Colombia: canales nacionales":"Canales nacionales de Colombia"));
+  CH.forEach(function(c){row(p,[c[0],c[2],0,"Canal"],"https://www.google.com/search?q=site%3A"+c[1]+"+"+encodeURIComponent('"'+N+'"'),c[1])})}
+ if(cur===3&&col)chans();
+ if(cur===3&&col)p.appendChild(el("div","grp","Plataformas de streaming"));
+ var ls=g.l.slice(),od=order()[cur]||[];
+ ls.sort(function(a,b){var x=od.indexOf(a[0]),y=od.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)});
+ if(cur===0&&PN)ls.unshift([RL+": "+PN,"Dónde aparece junto a esta producción","https://www.google.com/search?q="+encodeURIComponent('"'+PN+'" "'+N+'" '+RL),"Persona"]);
+ ls.forEach(function(x,k){row(p,x,x[2].replace("{g}",GQ).replace("{q}",encodeURIComponent(Q)).replace("{t}",encodeURIComponent(T)),0,k===0&&!(cur===3&&col))});
+ if(cur===3){if(!col)chans();
+  var wb=el("button","btn2","Avisarme cuando llegue a una plataforma");wb.style.marginTop="16px";
+  wb.onclick=function(){var a=wl();if(!a.some(function(x){return x.n===N}))a.push({n:N,c:C});ws(a);wb.textContent="Guardado en Seguimiento ✓"};p.appendChild(wb)}
+ p.appendChild(el("p","note","Los enlaces abren la búsqueda en cada sitio original. Si no encuentras la obra, prueba con el título original, el año o el director."))}
+function run(){
+  var n=document.getElementById("n").value.trim(),c=document.getElementById("p").value.trim();
+  var r=document.getElementById("res");
+  if(!n){r.hidden=false;document.getElementById("tabs").innerHTML="";
+    document.getElementById("panel").innerHTML='<div class="empty">Escribe el nombre de la producción para empezar.</div>';return;}
+  N=n;C=c;TY=document.getElementById("ty").value;RL=document.getElementById("rl").value;PN=document.getElementById("pn").value.trim();
+  Q=(n+" "+PN+" "+c).trim();GQ=encodeURIComponent('"'+n+'"'+(TY?" "+TY:"")+(PN?' "'+PN+'"':"")+(c?" "+c:""));T=n.replace(/[^\p{L}\p{N}]/gu,"").toLowerCase();cur=0;r.hidden=false;build();
+  r.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("b").onclick=run;
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT")run();});
+</script>
+</body>
+</html>
